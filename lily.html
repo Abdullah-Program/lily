@@ -1,16 +1,28 @@
 <!DOCTYPE html>
+<!-- Original WebGL lily animation by Kenzamn: https://github.com/Kenzamn/lily -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lily Point-Lines</title>
+<title>Lilies for ARSHIA</title>
 <style>
   html,body{margin:0;height:100%;background:#000;overflow:hidden}
-  canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  #name{
+    position:fixed;left:0;right:0;bottom:7%;text-align:center;
+    pointer-events:none;user-select:none;z-index:10;
+    font:300 clamp(28px,6vw,64px)/1 Georgia,"Times New Roman",serif;
+    letter-spacing:.45em;padding-left:.45em;
+    color:#ffe4ec;
+    text-shadow:0 0 18px rgba(255,90,140,.75),0 0 42px rgba(210,20,70,.55);
+    opacity:0;animation:fadein 3s ease .8s forwards;
+  }
+  @keyframes fadein{to{opacity:1}}
 </style>
 </head>
 <body>
 <canvas id="gl"></canvas>
+<div id="name">ARSHIA</div>
 <script>
 
 const TAU = Math.PI * 2;
